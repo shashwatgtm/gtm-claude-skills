@@ -23,13 +23,13 @@ metadata:
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`** contains the shared core of 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`** is the plugin-specific tail. It contains additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory (these reminders are a quick-reference, not a substitute).
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
@@ -266,16 +266,16 @@ Present results as:
 
 Step 1: Stage defaults (Series A): E=5, P=5, I=6, C=4
 
-Step 2: ACV ($42K, between $5K-$50K): No ACV adjustment.
+Step 2: ACV ($42K, within the $5K to $50K range): No ACV adjustment.
 Running totals: E=5, P=5, I=6, C=4
 
 Step 3: Deal cycle (120 days, >90): E+2, I-1
 Running totals: E=7, P=5, I=5, C=4
 
-Step 4: NRR (108%, between 100-120%): No NRR adjustment.
+Step 4: NRR (108%, within the 100% to 120% range): No NRR adjustment.
 Running totals: E=7, P=5, I=5, C=4
 
-Step 5: TAM (2,500, between 500-10K): No TAM adjustment.
+Step 5: TAM (2,500, within the 500 to 10K range): No TAM adjustment.
 Running totals: E=7, P=5, I=5, C=4
 
 Step 6: Self-serve: No self-serve (enterprise legal). No industry override needed (legal tech is not in the override list). No adjustment.
@@ -287,7 +287,7 @@ Running totals: E=9, P=5, I=5, C=4
 Step 8: Geography (India B2B): E+1, C+1
 Running totals: E=10, P=5, I=5, C=5
 
-Step 9: Score bounds check: E=10 (at max, acceptable). All others within 1-10. Pass.
+Step 9: Score bounds check: E=10 (at max, acceptable). All other scores fall within the range of 1 to 10. Pass.
 
 Step 10: Signal-based overrides:
 - Leaky bucket? NRR=108%, no. Skip.

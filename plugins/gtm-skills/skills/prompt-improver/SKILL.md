@@ -23,13 +23,13 @@ metadata:
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`** contains the shared core of 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`** is the plugin-specific tail. It contains additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory (these reminders are a quick-reference, not a substitute).
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
@@ -96,7 +96,7 @@ Define WHO the AI should think and reason as. Not just a job title. A specific p
 "You are a marketing expert."
 
 **Strong Character:**
-"You are a B2B CMO who has spent 15 years building demand generation engines for vertical SaaS companies in the $5M-$50M ARR range. You have directly managed ABM programs for accounts with $100K+ ACV and long sales cycles. You think in terms of pipeline contribution, not vanity metrics. You are skeptical of tactics that cannot be measured within 90 days."
+"You are a B2B CMO who has spent 15 years building demand generation engines for vertical SaaS companies in the $5M to $50M ARR range. You have directly managed ABM programs for accounts with $100K+ ACV and long sales cycles. You think in terms of pipeline contribution, not vanity metrics. You are skeptical of tactics that cannot be measured within 90 days."
 
 **Why Character matters:**
 The same question asked of a "marketing expert" versus a "vertical SaaS CMO" produces fundamentally different outputs. Character shapes the reasoning framework, the examples chosen, the risks flagged, and the recommendations made.
@@ -334,7 +334,7 @@ R: Produce a 90-day GTM execution plan with: (1) three prioritized channels rank
 
 A: Structured document with numbered sections. Include one summary table at the top with columns: Channel, Monthly Budget, Expected Leads, Pipeline Value, Confidence (High/Med/Low). No bullet points in narrative sections. Executive summary in the first paragraph.
 
-F: We are a 6-person AI startup (Series A, $3M raised, 18 months runway) building document intelligence for legal teams. Our ICP is General Counsel at companies with 200-1000 employees. ACV is $24K. Current pipeline is $180K, target is $1.2M by end of year. No marketing hire yet. Founder-led sales only. India-based team, US buyers. Our best 3 customers came through warm introductions from our investors. Do not recommend any strategy that requires a team of 3+ to execute.
+F: We are a 6-person AI startup (Series A, $3M raised, 18 months runway) building document intelligence for legal teams. Our ICP is General Counsel at companies with 200 to 1000 employees. ACV is $24K. Current pipeline is $180K, target is $1.2M by end of year. No marketing hire yet. Founder-led sales only. India-based team, US buyers. Our best 3 customers came through warm introductions from our investors. Do not recommend any strategy that requires a team of 3+ to execute.
 
 T: First, identify any gaps in my brief that would change your recommendation. Then propose an outline before drafting. I will review the outline and give feedback before you produce the full plan.
 

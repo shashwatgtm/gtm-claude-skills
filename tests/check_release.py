@@ -7,6 +7,9 @@ from pathlib import Path
 
 PLUGIN = Path("plugins/gtm-skills")
 SKILLS = PLUGIN / "skills"
+PRINCIPLES = (PLUGIN / "references" / "operating-principles").with_suffix(".md")
+LABEL_LINE = 136
+UNVERIFIED = "`[Unverified \u2014 do not use without confirmation]`"
 MENTION = re.compile(r"(?:\.\./\.\./|plugins/gtm-skills/)?(?:[\w-]+/)*[\w-]+\.md\b")
 
 
@@ -72,18 +75,23 @@ class ReleaseChecks(unittest.TestCase):
         for path, number, line in self.lines:
             if path.suffix not in {".md", ".json"}:
                 continue
-            if (
-                allowed
-                and path.parent == PLUGIN / "references"
-                and path.stem == "operating-principles"
-                and path.suffix == ".md"
-                and line == allowed.get(number)
-            ):
-                continue
+            if path == PRINCIPLES:
+                if allowed and line == allowed.get(number):
+                    continue
+                # The exact inline label is required. Check the rest of the line too.
+                if number == LABEL_LINE:
+                    line = line.replace(UNVERIFIED, " " * len(UNVERIFIED), 1)
             for match in re.finditer(pattern, line):
                 hits.append(f"{path}:{number}:{match.start() + 1}")
         if hits:
             self.fail(f"{len(hits)} hits\n" + "\n".join(hits))
+
+    def test_inline_label(self):
+        count = sum(
+            line.count(UNVERIFIED) for path, number, line in self.lines
+            if path == PRINCIPLES and number == LABEL_LINE
+        )
+        self.assertEqual(count, 1, "Restore the original inline Unverified label")
 
     def test_em_dashes(self):
         self.check_punctuation(r"\u2014")

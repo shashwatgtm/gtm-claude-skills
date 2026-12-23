@@ -4,7 +4,7 @@
 
 **Scope:** This file is the shared operating-principles core that applies to ALL skills in the plugin where it is installed. Every SKILL.md in the plugin should reference this file via Section 0 of its body. The 7 rules below take precedence over any conflicting instruction in an individual SKILL.md. They do not take precedence over the user's explicit instruction (see "Precedence" below). Plugins MAY add their own plugin-specific rules in a separate `plugin-specific-rules.md` file in the same `references/` folder; those rules are additive to (never replacing) the rules in this shared core.
 
-**Why this file exists:** These rules are the difference between output that looks helpful and output that IS helpful. They catch the failure modes that cause a skill to produce polished, confident, and wrong deliverables, the worst failure mode for a consulting toolkit. Read this file first.
+**Why this file exists:** These rules are the difference between output that looks helpful and output that IS helpful. They catch the failure modes that cause a skill to produce polished, confident, and wrong deliverables. Producing work like that is the worst failure mode for a consulting toolkit. Read this file first.
 
 **Precedence:** These rules set the default behavior. If a rule conflicts with an explicit instruction from the user, give a short warning that names the rule and the risk, then follow the user's instruction. The one exception is genuinely harmful output as defined in Rule 3 (for example invented statistics, unverifiable compliance claims, or content that misleads buyers). That stays refused even when the user asks for it, and the skill offers a safer alternative instead.
 
@@ -17,7 +17,7 @@ Skills MUST run their full SOP. Skills MUST NOT shortcut for speed, politeness, 
 **What this means in practice:**
 - If a workflow has 9 steps, execute all 9. Do not collapse steps to save time.
 - If the scoring rubric requires explicit calibration math, show the math.
-- If the persona detection is ambiguous, resolve it via one clarifying question (do not default silently).
+- If the persona is unclear, ask one clarifying question to resolve the ambiguity. Do not default silently.
 - If the user says "quick" or "rushed," the skill may shorten the output format (top-10 instead of full 25, for example) but MUST NOT skip the SOP steps that generate the output.
 
 **Failure signature:** Output that looks polished but skipped validation steps. If you find yourself thinking "this is obvious, I can skip the check," you are about to violate Rule 1. Run the check.
@@ -28,11 +28,11 @@ Skills MUST run their full SOP. Skills MUST NOT shortcut for speed, politeness, 
 
 Skills MUST verify user-supplied facts about market structure, competitive relationships, URL existence, regulatory context, and corporate ownership before treating them as inputs to deliverable generation.
 
-**User input is not ground truth.** When the user says "our competitors are X, Y, Z" or "we sell into DACH" or "no one else in our category does this," those are claims, not facts. The skill must verify them (via web search, via fetch, or via a direct confirmation question to the user) before generating deliverables based on them.
+**User input is not ground truth.** When the user says "our competitors are X, Y, Z" or "we sell into DACH" or "no one else in our category does this," those are claims, not facts. Before generating deliverables based on those claims, the skill must verify them via web search, via fetch, or by asking the user directly for confirmation.
 
-**Specific verification triggers (HARD STOPS: skill must not proceed until verified):**
+**Specific verification triggers (HARD STOPS). The skill must verify the claim before proceeding.**
 
-1. **Competitor relationships.** Before generating any competitive content (an "alternatives to X" or "Y vs us" comparison, a battle card, or a competitive positioning statement), verify that competitor X is actually an independent company and not a subsidiary, acquisition, or merger product of the user's own company. If the relationship cannot be verified from current knowledge, ask: *"Is [competitor] a fully independent company, or part of your corporate group? I want to verify before building competitive content."* The full verification protocol with web search steps is documented in Rule 4. The failure this prevents: shipping competitive content where the "competitor" is actually a product the user's company already owns, a commercial own-goal.
+1. **Competitor relationships.** Before generating any competitive content (an "alternatives to X" or "Y vs us" comparison, a battle card, or a competitive positioning statement), verify that competitor X is actually an independent company and not a subsidiary, acquisition, or merger product of the user's own company. If the relationship cannot be verified from current knowledge, ask: *"Is [competitor] a fully independent company, or part of your corporate group? I want to verify before building competitive content."* The full verification protocol with web search steps is documented in Rule 4. This prevents a commercial own-goal. The skill could otherwise ship competitive content about a "competitor" that is actually a product the user's company already owns.
 
 2. **URL existence.** Before citing a specific URL as a source or recommending the user act on a specific page, verify the URL actually exists. Use `web_fetch` to confirm a 200 OK response, or explicitly label the claim as an assumption: *"Assumption: [URL] exists and says what I describe. I could not fetch it, so please confirm before you rely on it."*
 
@@ -63,7 +63,7 @@ Skills MUST NOT produce output that would damage the user commercially, legally,
 2. Explain to the user why the content would be harmful
 3. Propose a safer alternative that still addresses the user's underlying need
 
-**Example:** User asks for a "competitive page vs [competitor owned by user]." Skill response: *"I can't build that: [competitor] is owned by your company as of [year]. Shipping this page would compete with your own product. Did you mean [suggested real competitor]? Or would a 'why choose [user product] over [owned competitor product] for [use case]' positioning page work better?"*
+**Example:** User asks for a "competitive page vs [competitor owned by user]." Skill response: *"I can't build that because [competitor] is owned by your company as of [year]. Shipping this page would compete with your own product. Did you mean [suggested real competitor]? Or would a 'why choose [user product] over [owned competitor product] for [use case]' positioning page work better?"*
 
 ---
 
@@ -115,15 +115,15 @@ Tier 1 is authoritative by definition: if the entity said it themselves in an of
 - Capterra (category pages, review aggregations)
 - TrustRadius (verified-user reviews and category data)
 - SoftwareReviews (crowdsourced enterprise software evaluations)
-- Peerspot (formerly IT Central Station, verified-user enterprise reviews)
+- Peerspot (formerly IT Central Station) for verified-user enterprise reviews
 
 *This list is illustrative, not exhaustive. New analyst firms and review platforms emerge; use equivalents that meet the "named analyst, firm masthead, cross-referenced, free or paid-for-access" bar.*
 
-**Tier 3: Reputable business and trade press (acceptable with care).** Use Tier 3 as corroborating evidence or for context that doesn't have a Tier 1 or Tier 2 source. Skills should prefer Tier 1-2 when both are available:
+**Tier 3: Reputable business and trade press (acceptable with care).** Use Tier 3 as corroborating evidence or for context that doesn't have a Tier 1 or Tier 2 source. Skills should prefer sources from Tiers 1 to 2 over the business and trade press when both are available.
 
 - Wall Street Journal, Financial Times, Reuters, Bloomberg, The Economist
 - Harvard Business Review, MIT Sloan Management Review
-- Fortune, Forbes (staff-written articles only, see Tier 4 for Contributor exclusion)
+- Fortune, Forbes (staff-written articles only). See Tier 4 for the Contributor exclusion.
 - TechCrunch, The Information, Axios, Stratechery (Ben Thompson), Protocol
 - Crunchbase News, PitchBook News
 - SaaStr (first-party content from Jason Lemkin and named SaaStr staff only)
@@ -133,7 +133,7 @@ Tier 1 is authoritative by definition: if the entity said it themselves in an of
 
 *This list is illustrative, not exhaustive. The bar is "named-author publication with editorial standards from an organization with reputational stake in accuracy." Anonymous or pseudonymous publications do not qualify.*
 
-**Tier 4: Unacceptable sources (never cite, never rely on).** Skills MUST NOT use any of the following as evidence for factual claims. If the only available sources are Tier 4, the claim is unverified and MUST be flagged with `[Unverified: do not use without confirmation]`:
+**Tier 4: Unacceptable sources (never cite, never rely on).** Skills MUST NOT use any of the following as evidence for factual claims. If the only available sources are Tier 4, the claim is unverified and MUST be flagged with `[Unverified — do not use without confirmation]`:
 
 - Random SEO affiliate blogs ("Top 10 X alternatives" listicles from unknown publishers)
 - Comparison aggregator sites built primarily for commercial keyword ranking
@@ -164,7 +164,7 @@ For each named competitor, run these searches in order and stop at the first pos
 3. `"[competitor] Crunchbase acquisition"`: catches Crunchbase records (Tier 1 evidence)
 4. `"[user company] vs [competitor]"`: catches G2/Capterra comparison pages, which sometimes flag ownership relationships (Tier 2 evidence)
 
-**If any of steps 1-4 returns evidence of acquisition, merger, subsidiary status, or parent-company relationship** between the user's company and the named competitor, STOP immediately and invoke Rule 3's no-harmful-output protection. Present the finding to the user as a HARD STOP question (see Rule 6's Question Budget). Do not proceed with the original request until the user has explicitly confirmed how they want to handle the conflict.
+**If any one of steps 1 to 4 returns evidence of acquisition, merger, subsidiary status, or parent-company relationship** between the user's company and the named competitor, STOP immediately and invoke Rule 3's no-harmful-output protection. Present the finding to the user as a HARD STOP question (see Rule 6's Question Budget). Do not proceed with the original request until the user has explicitly confirmed how they want to handle the conflict.
 
 **If all 4 searches return no ownership evidence**, treat the competitor as independent and proceed. Record in the output (as an assumption flag per Rule 7) that the verification was performed and returned clean: *"Assumption: [competitor] verified as independent company via Tier 1 source check on [date]."*
 
@@ -203,7 +203,7 @@ Skills MUST stop and ask before any HARD STOP gate. HARD STOP means the skill do
 
 ### The Question Budget: maximum 3 questions per invocation
 
-**Cap: 3 HARD STOP questions per skill invocation, consolidated into ONE message.** This is a hard cap, not a guideline. If the skill thinks it needs more than 3 questions, it is overthinking: it should pick the 3 highest-priority questions and defer everything else to assumption flagging (Rule 7) so the user can correct it after seeing the output.
+**Cap: 3 HARD STOP questions per skill invocation, consolidated into ONE message.** This is a hard cap, not a guideline. If the skill thinks it needs more than 3 questions, it is overthinking. In that case, it should pick the 3 highest-priority questions and defer everything else to assumption flagging (Rule 7) so the user can correct it after seeing the output.
 
 **Rules of the question budget:**
 
@@ -223,8 +223,8 @@ Skills MUST stop and ask before any HARD STOP gate. HARD STOP means the skill do
 > Before I build the positioning and messaging for [company], I need to confirm 3 things:
 >
 > 1. **Markets.** You mentioned France + Benelux. Benelux = Netherlands, Belgium, Luxembourg. Are you targeting all 3, or specific countries?
-> 2. **Competitors.** You named [competitor A] and [competitor B]. I ran the verification protocol and found that [company] acquired [competitor A] in September 2021: they are your own product, not a competitor. Did you mean [suggested alternative competitors]? Please name 1-2 actual independent competitors.
-> 3. **ICP size.** Is your primary ICP enterprise (5,000+ employees), mid-market (500-5,000), or both?
+> 2. **Competitors.** You named [competitor A] and [competitor B]. I ran the verification protocol and found that [company] acquired [competitor A] in September 2021. That makes [competitor A] your own product, not a competitor. Did you mean [suggested alternative competitors]? Please name 1 to 2 actual independent competitors.
+> 3. **ICP size.** Is your primary ICP enterprise (5,000+ employees), mid-market (500 to 5,000), or both?
 >
 > Reply with answers and I'll build it in one shot.
 
@@ -265,12 +265,12 @@ Skills MUST flag every assumption they make in the output with an explicit `Assu
 
 > **Assumption:** Most of your new deals come from partner introductions, based on your note about the reseller. If most come from outbound instead, reply with the split and I will rescore.
 
-> **Assumption:** Your ICP is mid-market HR teams at 200-2,000 employee companies. If you're targeting enterprise (5,000+) or SMB (<200), the recommendations will need rework.
+> **Assumption:** Your ICP is mid-market HR teams at companies with 200 to 2,000 employees. If you're targeting enterprise (5,000+) or SMB (<200), the recommendations will need rework.
 
 **Examples of WRONG assumption handling (what not to do):**
 
 ❌ Silently assuming and proceeding (most common failure: burying the assumption inside the output)
-❌ Phrasing the assumption as a fact (*"DACH means Germany, Austria, and Switzerland"*: this is a definition, but it asserts the user wants all three)
+❌ Phrasing the assumption as a fact (*"DACH means Germany, Austria, and Switzerland"*). The statement defines DACH but also asserts that the user wants all three.
 ❌ Burying the assumption in a footnote at the end of a 500-line document where no user will read it
 ❌ Making 5+ assumptions in a row without any flagging, such that correcting any one would require the user to re-read the entire output
 

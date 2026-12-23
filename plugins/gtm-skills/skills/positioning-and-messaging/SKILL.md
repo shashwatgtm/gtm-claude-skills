@@ -23,13 +23,13 @@ metadata:
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`** contains the shared core of 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`** is the plugin-specific tail. It contains additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory (these reminders are a quick-reference, not a substitute).
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
@@ -126,7 +126,7 @@ Take an existing category and add a qualifier that narrows it to your strength.
 
 **Option C. Create a new category:**
 Define a space that does not exist yet.
-- Works when: Your product genuinely does something no existing category describes, AND you have the marketing budget and patience to educate the market (typically 18-24 months)
+- Works when: Your product genuinely does something no existing category describes, AND you have the marketing budget and patience to educate the market (typically 18 to 24 months)
 - Fails when: You create a category because you cannot compete in existing ones (category creation as avoidance)
 
 **Decision framework:** Default to Option B unless you have strong evidence for A or C. Sub-category positioning gives you the searchability of an existing market with the defensibility of a narrower claim.
@@ -143,7 +143,7 @@ Present the recommended anchor as:
 
 **Recommended Category:** [Category name]
 **Positioning Type:** [Own existing / Sub-category / New category]
-**Why This Anchor:** [2-3 sentences explaining the strategic logic]
+**Why This Anchor:** [2 to 3 sentences explaining the strategic logic]
 **Risk:** [One sentence on what could go wrong with this positioning]
 **Test Question:** [A question the founder can ask 5 prospects to validate the anchor. Example: "If I described us as [category], would that make sense to you?"]
 
@@ -164,19 +164,19 @@ Rules:
 Example: "AI-powered expense management that gives Indian CFOs real-time control."
 Example: "Route optimization that cuts last-mile delivery costs by 30%."
 
-**Level 2: Elevator Pitch (30 seconds, ~60-80 words)**
+**Level 2: Elevator Pitch (30 seconds, about 60 to 80 words)**
 Expand the core message with: who you serve, what problem you solve, how you solve it, and one proof point.
 
 Structure:
 "[Company] is [category] for [specific buyer]. We help [target] solve [specific problem] by [how you do it differently]. [One proof point: customer name, metric, or credibility signal]."
 
-**Level 3: Full Narrative (2 minutes, ~250-300 words)**
+**Level 3: Full Narrative (2 minutes, about 250 to 300 words)**
 The complete story. Use this structure:
 
-1. **Problem** (3-4 sentences): Describe the pain your buyer lives with today. Be specific enough that they nod along.
-2. **Why now** (2-3 sentences): What has changed that makes this problem urgent or solvable in a new way?
-3. **Solution** (3-4 sentences): How your product solves the problem. Focus on approach, not features.
-4. **Proof** (2-3 sentences): Customer results, traction metrics, or credibility signals.
+1. **Problem** (3 to 4 sentences): Describe the pain your buyer lives with today. Be specific enough that they nod along.
+2. **Why now** (2 to 3 sentences): What has changed that makes this problem urgent or solvable in a new way?
+3. **Solution** (3 to 4 sentences): How your product solves the problem. Focus on approach, not features.
+4. **Proof** (2 to 3 sentences): Customer results, traction metrics, or credibility signals.
 5. **Call to action** (1 sentence): What should the listener do next?
 
 ### Output for Craft Message
@@ -209,7 +209,7 @@ Present all three levels clearly labeled:
 
 **Input:**
 - Product: AI-powered invoice matching and reconciliation for mid-market finance teams
-- Target buyer: CFO and Controller at companies with 200-2000 employees, India and US
+- Target buyer: CFO and Controller at companies with 200 to 2000 employees, India and US
 - Category buyers search for: "accounts payable automation" and "invoice management software"
 - Top 3 competitors: [Competitor A], [Competitor B], [Competitor C] (fictional placeholders for larger global AP automation vendors)
 - Why we win: Speed of implementation (2 weeks vs 3 months), India-specific GST compliance, price (60% less than [Competitor A])
@@ -222,7 +222,7 @@ Option A (Own "accounts payable automation"): [Competitor A], [Competitor B], an
 
 Option B (Sub-category: "AI-powered AP automation for Indian enterprises"): Takes the category buyers already search for ("AP automation") and narrows it to a geography + technology qualifier where we have clear permission to win (GST compliance, India pricing, faster implementation). Buyers searching "AP automation India" or "invoice management GST" land directly on us.
 
-Option C (New category: "Intelligent Finance Operations"): Sounds impressive but nobody searches for it. Would require 18-24 months of category education. Not viable.
+Option C (New category: "Intelligent Finance Operations"): Sounds impressive but nobody searches for it. Would require 18 to 24 months of category education. Not viable.
 
 **Recommended Category:** AI-powered AP automation for Indian enterprises
 **Positioning Type:** Sub-category (Option B)
@@ -251,8 +251,8 @@ AI accounts payable automation that gives Indian CFOs control.
 **CTA:** See it work on your own invoices. [User to add: your trial offer, for example a free accuracy report on a sample of invoices].
 
 **Messaging Dos and Don'ts:**
-- Do: Lead with "2 weeks to go live": this is your strongest differentiator against global tools that take months.
-- Do: Always mention GST compliance: this is your India moat that US competitors cannot easily replicate.
+- Do: Lead with "2 weeks to go live". This is your strongest differentiator against global tools that take months.
+- Do: Always mention GST compliance. This is your India moat that US competitors cannot easily replicate.
 - Avoid: Do not position on "AI-powered" alone. Every competitor claims AI. Position on the outcome (speed, compliance, cost) that the AI enables.
 
 ## Quality Standard: 100% Rule Coverage
@@ -279,7 +279,7 @@ It is FAILURE if any input combination leaves the anchor undefined, any messagin
 ## What This Skill Does NOT Do
 
 - Does not conduct competitive research or build battle cards (use full IMPACT MCP for that)
-- Does not map buying committees or identify champions (IMPACT steps 1-2)
+- Does not map buying committees or identify champions (IMPACT steps 1 to 2)
 - Does not quantify value propositions with ROI models (IMPACT step 3)
 - Does not translate messaging across channels (IMPACT step 6)
 - Does not build sales enablement materials or pitch decks

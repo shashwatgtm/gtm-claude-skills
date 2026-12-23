@@ -145,11 +145,11 @@ These skills are the free diagnostic layer. Here is how they connect to deeper t
 
 ## Frameworks
 
-**EPIC** (Ecosystem, Product-Led Growth, Inbound/Outbound, Community) — GTM motion diagnosis
+**EPIC** (Ecosystem, Product-Led Growth, Inbound/Outbound, Community): GTM motion diagnosis
 
-**IMPACT** (Identify Champions, Map Alternatives, Pinpoint Value, Anchor Market, Craft Message, Translate Execution) — Strategic positioning
+**IMPACT** (Identify Champions, Map Alternatives, Pinpoint Value, Anchor Market, Craft Message, Translate Execution): Strategic positioning
 
-**CRAFT** (Character, Result, Artifact, Frame, Timeline) — AI context engineering
+**CRAFT** (Character, Result, Artifact, Frame, Timeline): AI context engineering
 
 ---
 

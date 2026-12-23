@@ -67,6 +67,40 @@ class ReleaseChecks(unittest.TestCase):
                   if path in docs and re.search(r"\bscripts?\b", line, re.I)]
         self.assertEqual(claims, [])
 
+    def check_punctuation(self, pattern, allowed=None):
+        hits = []
+        for path, number, line in self.lines:
+            if path.suffix not in {".md", ".json"}:
+                continue
+            if (
+                allowed
+                and path.parent == PLUGIN / "references"
+                and path.stem == "operating-principles"
+                and path.suffix == ".md"
+                and line == allowed.get(number)
+            ):
+                continue
+            for match in re.finditer(pattern, line):
+                hits.append(f"{path}:{number}:{match.start() + 1}")
+        if hits:
+            self.fail(f"{len(hits)} hits\n" + "\n".join(hits))
+
+    def test_em_dashes(self):
+        self.check_punctuation(r"\u2014")
+
+    def test_en_dashes(self):
+        self.check_punctuation(r"\u2013")
+
+    def test_spaced_hyphens(self):
+        self.check_punctuation(r"\S\s+\x2d\s+\S")
+
+    def test_exclamations(self):
+        self.check_punctuation(r"\x21", {
+            182: '- "Great question\x21"',
+            184: '- "Certainly\x21"',
+            185: '- "Absolutely\x21"',
+        })
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

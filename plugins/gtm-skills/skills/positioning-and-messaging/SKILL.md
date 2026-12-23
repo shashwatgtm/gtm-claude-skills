@@ -19,22 +19,22 @@ metadata:
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`** — the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory (these reminders are a quick-reference, not a substitute).
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: NEVER cite (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements). If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
-- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP — invoke Rule 3's no-harmful-output protection.
+- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP: invoke Rule 3's no-harmful-output protection.
 - **Auto-verify URLs** via `web_fetch` before citing them as a source or telling the user to act on them. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
 - **Question Budget: maximum 3 HARD STOP questions per invocation, consolidated into ONE message.** Never run an endless Q&A sequence. If more than 3 HARD STOPs exist, pick the top 3 by priority (harm triggers → irreversible scope → reversible details) and defer the rest to `Assumption:` flags in the output.
 - **Flag every assumption** with an explicit `Assumption:` prefix in the output so users can correct anything the skill got wrong. Use the `[User to add: <description>]` placeholder convention for any field where the user must supply specific information.
@@ -87,12 +87,12 @@ Most B2B companies fail at positioning not because their product is weak, but be
 
 IMPACT has six steps. This skill covers steps 4 and 5 (marked with arrows). The remaining steps require deeper competitive analysis and are covered by the full IMPACT MCP server.
 
-1. **I — Identify Champions:** Who internally advocates for your solution?
-2. **M — Map Alternatives:** What do buyers use today instead of you?
-3. **P — Pinpoint Value:** What measurable outcome does your product deliver?
-4. **→ A — Anchor Market:** What category do you own? Where do you have permission to win?
-5. **→ C — Craft Message:** How do you articulate value at every level of conversation?
-6. **T — Translate Execution:** How does the message adapt across channels and buyer stages?
+1. **I (Identify Champions):** Who internally advocates for your solution?
+2. **M (Map Alternatives):** What do buyers use today instead of you?
+3. **P (Pinpoint Value):** What measurable outcome does your product deliver?
+4. **→ A (Anchor Market):** What category do you own? Where do you have permission to win?
+5. **→ C (Craft Message):** How do you articulate value at every level of conversation?
+6. **T (Translate Execution):** How does the message adapt across channels and buyer stages?
 
 ## Step 1: Anchor Market
 
@@ -112,19 +112,19 @@ The goal is to identify the category where you have permission to win. Not the b
 
 Based on the inputs, evaluate these positioning options:
 
-**Option A — Own existing category:**
+**Option A. Own existing category:**
 Compete head-to-head in the category buyers already search for.
 - Works when: You have a clear differentiator that matters to buyers (speed, price, vertical expertise, integration)
 - Fails when: You are fighting incumbents with deeper pockets and brand recognition on their home turf
 
-**Option B — Create a sub-category:**
+**Option B. Create a sub-category:**
 Take an existing category and add a qualifier that narrows it to your strength.
 - Example: Not "CRM" but "CRM for professional services firms"
 - Example: Not "Expense management" but "AI-powered T&E management for Indian enterprises"
 - Works when: The main category is crowded but a meaningful buyer segment is underserved
 - Fails when: The sub-category is too narrow to support venture-scale growth
 
-**Option C — Create a new category:**
+**Option C. Create a new category:**
 Define a space that does not exist yet.
 - Works when: Your product genuinely does something no existing category describes, AND you have the marketing budget and patience to educate the market (typically 18-24 months)
 - Fails when: You create a category because you cannot compete in existing ones (category creation as avoidance)
@@ -153,7 +153,7 @@ Build a messaging hierarchy from the anchor. Every level should be self-containe
 
 ### Messaging Hierarchy
 
-**Level 1 — Core Message (10 words or fewer)**
+**Level 1: Core Message (10 words or fewer)**
 The single sentence that captures what you do and why it matters.
 
 Rules:
@@ -164,13 +164,13 @@ Rules:
 Example: "AI-powered expense management that gives Indian CFOs real-time control."
 Example: "Route optimization that cuts last-mile delivery costs by 30%."
 
-**Level 2 — Elevator Pitch (30 seconds, ~60-80 words)**
+**Level 2: Elevator Pitch (30 seconds, ~60-80 words)**
 Expand the core message with: who you serve, what problem you solve, how you solve it, and one proof point.
 
 Structure:
 "[Company] is [category] for [specific buyer]. We help [target] solve [specific problem] by [how you do it differently]. [One proof point: customer name, metric, or credibility signal]."
 
-**Level 3 — Full Narrative (2 minutes, ~250-300 words)**
+**Level 3: Full Narrative (2 minutes, ~250-300 words)**
 The complete story. Use this structure:
 
 1. **Problem** (3-4 sentences): Describe the pain your buyer lives with today. Be specific enough that they nod along.
@@ -183,13 +183,13 @@ The complete story. Use this structure:
 
 Present all three levels clearly labeled:
 
-**LEVEL 1 — Core Message (10 words)**
+**LEVEL 1: Core Message (10 words)**
 [The core message]
 
-**LEVEL 2 — Elevator Pitch (30 seconds)**
+**LEVEL 2: Elevator Pitch (30 seconds)**
 [The elevator pitch]
 
-**LEVEL 3 — Full Narrative (2 minutes)**
+**LEVEL 3: Full Narrative (2 minutes)**
 [The full narrative following the Problem → Why Now → Solution → Proof → CTA structure]
 
 **Messaging Do's and Don'ts for This Specific Product:**
@@ -216,7 +216,7 @@ Present all three levels clearly labeled:
 - Why we lose: Brand recognition, enterprise integrations (we lack a connector for the large enterprise ERPs), trust ("never heard of you")
 - Adjacent categories: expense management, spend management, procure-to-pay
 
-**Step 1 — Anchor Market Analysis:**
+**Step 1. Anchor Market Analysis:**
 
 Option A (Own "accounts payable automation"): [Competitor A], [Competitor B], and [Competitor C] all play here. They have far more brand recognition, funding, and analyst coverage. Head-to-head in this category means outspending them on awareness. Not viable at Series A budget.
 
@@ -230,15 +230,15 @@ Option C (New category: "Intelligent Finance Operations"): Sounds impressive but
 **Risk:** If [Competitor A] or [Competitor C] launch India-specific features, the sub-category advantage narrows.
 **Test Question:** "If I told you we are AI-powered accounts payable automation built specifically for Indian mid-market companies with GST compliance, would that make sense as a category?"
 
-**Step 2 — Craft Message:**
+**Step 2. Craft Message:**
 
-**LEVEL 1 — Core Message (10 words):**
+**LEVEL 1. Core Message (10 words):**
 AI accounts payable automation that gives Indian CFOs control.
 
-**LEVEL 2 — Elevator Pitch (30 seconds):**
+**LEVEL 2. Elevator Pitch (30 seconds):**
 [Company] is AI-powered AP automation built for Indian mid-market finance teams. We help CFOs and Controllers eliminate manual invoice matching, ensure GST compliance, and close books [User to add: how much faster, from customer data]. Unlike global tools that take 3 months to implement, we go live in 2 weeks at 60% lower cost. [User to add: number of customers] Indian mid-market companies are already processing invoices through our platform.
 
-**LEVEL 3 — Full Narrative (2 minutes):**
+**LEVEL 3. Full Narrative (2 minutes):**
 
 **Problem:** Indian mid-market CFOs process thousands of invoices monthly using spreadsheets, WhatsApp threads, and manual GST reconciliation. The global AP automation tools ([Competitor A], [Competitor C]) are built for US enterprises, take 3 months to implement, cost more than an Indian mid-market company can justify, and do not handle GST compliance natively. The result: finance teams burn [User to add: hours per week, from customer interviews] on work that should be automated.
 
@@ -251,8 +251,8 @@ AI accounts payable automation that gives Indian CFOs control.
 **CTA:** See it work on your own invoices. [User to add: your trial offer, for example a free accuracy report on a sample of invoices].
 
 **Messaging Dos and Don'ts:**
-- Do: Lead with "2 weeks to go live" — this is your strongest differentiator against global tools that take months.
-- Do: Always mention GST compliance — this is your India moat that US competitors cannot easily replicate.
+- Do: Lead with "2 weeks to go live": this is your strongest differentiator against global tools that take months.
+- Do: Always mention GST compliance: this is your India moat that US competitors cannot easily replicate.
 - Avoid: Do not position on "AI-powered" alone. Every competitor claims AI. Position on the outcome (speed, compliance, cost) that the AI enables.
 
 ## Quality Standard: 100% Rule Coverage

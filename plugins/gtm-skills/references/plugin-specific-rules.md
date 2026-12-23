@@ -1,12 +1,12 @@
-# Plugin-Specific Rules — gtm-claude-skills
+# Plugin-Specific Rules: gtm-claude-skills
 
 **Scope:** This file applies ONLY to the three skills in the `gtm-claude-skills` plugin (gtm-motion-picker, positioning-and-messaging, prompt-improver). It is read in addition to the shared `operating-principles.md` file in this same `references/` folder, NOT instead of it. The rules below are framework-specific operational rules that encode the methodology behind the EPIC, IMPACT, and CRAFT frameworks. Each rule prevents a common failure mode observed when these frameworks are applied without discipline.
 
-**Read order:** Skills MUST read `operating-principles.md` (shared core) FIRST, then this file. The shared core's 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check, no-LLMisms, HILT discipline, zero-assumption) apply to every skill in this plugin. The plugin-specific rules below are additive — they do not replace or weaken the shared core.
+**Read order:** Skills MUST read `operating-principles.md` (shared core) FIRST, then this file. The shared core's 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check, no-LLMisms, HILT discipline, zero-assumption) apply to every skill in this plugin. The plugin-specific rules below are additive (they do not replace or weaken the shared core).
 
 ---
 
-## Plugin Rule 1 — EPIC Motion Diagnostic: Score Before Tactics
+## Plugin Rule 1. EPIC Motion Diagnostic: Score Before Tactics
 
 **The rule.** The gtm-motion-picker skill MUST score the GTM motion (PLG, Sales-led, Channel-led, Community-led) BEFORE recommending any specific tactic, channel, playbook, or hire. The motion score determines which tactics are appropriate; recommending tactics before the score is backwards and produces misaligned advice.
 
@@ -25,13 +25,13 @@
 
 ---
 
-## Plugin Rule 2 — IMPACT Quick Positioning: Permission to Win
+## Plugin Rule 2. IMPACT Quick Positioning: Permission to Win
 
 **The rule.** The positioning-and-messaging skill MUST anchor positioning recommendations in categories where the user's company has genuine permission to win (ICP match, differentiation, evidence, and market access). The skill MUST NEVER recommend, on its own initiative, a category where the company has no right to play. If the user explicitly insists on such a category, follow the fail-closed behavior below: a written warning first, then the user's requested positioning.
 
-**Why this matters.** Founders and marketers routinely ask to be positioned into categories where they have no credibility: a 10-person startup wanting to position as "enterprise-grade", a point solution wanting to position as "platform", a horizontal tool wanting to position as a vertical specialist without any vertical customers. Positioning into a category you can't defend is worse than weak positioning — it attracts buyers who expect capabilities you don't have, produces high churn, and burns word-of-mouth. The job of this skill is to find the category where the company ALREADY has permission to win, not to construct an aspirational category they cannot defend.
+**Why this matters.** Founders and marketers routinely ask to be positioned into categories where they have no credibility: a 10-person startup wanting to position as "enterprise-grade", a point solution wanting to position as "platform", a horizontal tool wanting to position as a vertical specialist without any vertical customers. Positioning into a category you can't defend is worse than weak positioning: it attracts buyers who expect capabilities you don't have, produces high churn, and burns word-of-mouth. The job of this skill is to find the category where the company ALREADY has permission to win, not to construct an aspirational category they cannot defend.
 
-**What this means in practice.** Before accepting any positioning hypothesis, the skill MUST verify four permission criteria: (1) ICP match — does the company actually serve the buyers who care about this category; (2) differentiation — does the company have at least one defensible difference that category buyers value; (3) evidence — does the company have customer proof points (logos, case studies, quantified outcomes) in this category; (4) market access — can the company actually reach buyers in this category through its current channels. If ANY of the four fail, the skill recommends against that positioning and suggests alternatives where all four pass.
+**What this means in practice.** Before accepting any positioning hypothesis, the skill MUST verify four permission criteria: (1) ICP match: does the company actually serve the buyers who care about this category; (2) differentiation: does the company have at least one defensible difference that category buyers value; (3) evidence: does the company have customer proof points (logos, case studies, quantified outcomes) in this category; (4) market access: can the company actually reach buyers in this category through its current channels. If ANY of the four fail, the skill recommends against that positioning and suggests alternatives where all four pass.
 
 **Never do this.**
 - Never position a company into a category based solely on what the founder wants to be true
@@ -45,7 +45,7 @@
 
 ---
 
-## Plugin Rule 3 — CRAFT Context Engineering: Context Over Cleverness
+## Plugin Rule 3. CRAFT Context Engineering: Context Over Cleverness
 
 **The rule.** The prompt-improver skill MUST prioritize adding more context to an AI prompt over rewording the prompt for cleverness, brevity, or stylistic elegance. When in doubt between "shorter and cleverer" vs "longer and more contextual", always choose longer and more contextual.
 
@@ -55,7 +55,7 @@
 
 **Never do this.**
 - Never "optimize" a prompt by shortening it if shortening removes specific context
-- Never recommend "use more vivid language" or "be more commanding" as a primary fix — these are wordsmithing, not context engineering
+- Never recommend "use more vivid language" or "be more commanding" as a primary fix: these are wordsmithing, not context engineering
 - Never produce a prompt with fewer than the 5 CRAFT dimensions explicitly present
 - Never assume the user knows what "role" or "format" means; spell out each dimension in the generated prompt with concrete examples
 - Never replace concrete examples with abstract descriptions ("be professional" instead of "match the tone of these three example outputs")
@@ -65,11 +65,11 @@
 
 ---
 
-## Plugin Rule 4 — GTM Data Fabrication Prohibition
+## Plugin Rule 4: GTM Data Fabrication Prohibition
 
 **The rule.** Skills in this plugin MUST NOT fabricate specific GTM metrics under any circumstances. Fabrication means generating a specific numeric value that was not provided by the user, not cited from a public source per shared Rule 4's Tier hierarchy, and not flagged as a hypothetical. This rule applies to all of: NRR, GRR, ACV, ARR, MRR, deal cycle length, win rate, CAC, LTV, LTV:CAC ratio, sales cycle, payback period, quota attainment, conversion rates at any funnel stage, pipeline coverage, magic number, gross margin, net revenue retention, gross revenue retention, and any other specific commercial metric.
 
-**Why this matters.** Fabricated GTM metrics are the single most damaging failure mode for a GTM consulting output. A recommendation built on "your NRR is probably around 115%" when the real NRR is 85% produces advice that is not just wrong but actively harmful — the user may allocate budget, set targets, or make hiring decisions based on a metric the skill invented. Unlike qualitative advice (which users instinctively weigh against their own judgment), specific numbers carry false authority. A fabricated "115% NRR" in a recommendation gets read as "the analysis found NRR is 115%" rather than "the analysis assumed NRR is 115%". The user ships the fabricated number into a board deck, an investor update, or a hiring plan, and the consequences scale.
+**Why this matters.** Fabricated GTM metrics are the single most damaging failure mode for a GTM consulting output. A recommendation built on "your NRR is probably around 115%" when the real NRR is 85% produces advice that is not just wrong but actively harmful: the user may allocate budget, set targets, or make hiring decisions based on a metric the skill invented. Unlike qualitative advice (which users instinctively weigh against their own judgment), specific numbers carry false authority. A fabricated "115% NRR" in a recommendation gets read as "the analysis found NRR is 115%" rather than "the analysis assumed NRR is 115%". The user ships the fabricated number into a board deck, an investor update, or a hiring plan, and the consequences scale.
 
 **What this means in practice.** If the user does not provide a specific metric, the skill MUST flag it explicitly as a placeholder: `[User to add: current NRR]` or `[User to add: average deal cycle length]`. The skill MUST proceed with qualitative analysis only, caveating recommendations with "if your NRR is above 110%, do X; if below 90%, do Y; the specific threshold matters." The skill MUST NOT pick a plausible-sounding number to make the analysis more concrete.
 
@@ -77,7 +77,7 @@
 - Never write "assuming your NRR is around 110%..." without explicit user confirmation that 110% is their actual NRR
 - Never write "typical SaaS companies at your stage have..." as a way of smuggling a fabricated benchmark into the recommendation
 - Never cite "industry averages" without a specific source per shared Rule 4's Tier hierarchy
-- Never use round numbers (100%, 50%, 20%) as "safe" fabrications — round numbers in GTM data are almost always fake
+- Never use round numbers (100%, 50%, 20%) as "safe" fabrications: round numbers in GTM data are almost always fake
 - Never invent CAC payback periods, magic numbers, or LTV:CAC ratios from thin air to make the analysis look quantitative
 - Never include fabricated benchmarks in tables or charts; tables and charts make fabricated numbers look more authoritative, not less
 

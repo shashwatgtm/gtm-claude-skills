@@ -19,22 +19,22 @@ metadata:
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`** — the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory (these reminders are a quick-reference, not a substitute).
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: NEVER cite (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements). If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
-- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP — invoke Rule 3's no-harmful-output protection.
+- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP: invoke Rule 3's no-harmful-output protection.
 - **Auto-verify URLs** via `web_fetch` before citing them as a source or telling the user to act on them. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
 - **Question Budget: maximum 3 HARD STOP questions per invocation, consolidated into ONE message.** Never run an endless Q&A sequence. If more than 3 HARD STOPs exist, pick the top 3 by priority (harm triggers → irreversible scope → reversible details) and defer the rest to `Assumption:` flags in the output.
 - **Flag every assumption** with an explicit `Assumption:` prefix in the output so users can correct anything the skill got wrong. Use the `[User to add: <description>]` placeholder convention for any field where the user must supply specific information.
@@ -88,7 +88,7 @@ Most people do prompt engineering: tweaking the words of a question. CRAFT does 
 
 ## The Five Elements of CRAFT
 
-### C — Character
+### C: Character
 
 Define WHO the AI should think and reason as. Not just a job title. A specific professional identity with relevant experience, perspective, and judgment criteria.
 
@@ -107,7 +107,7 @@ The same question asked of a "marketing expert" versus a "vertical SaaS CMO" pro
 3. Add judgment criteria: What do they optimize for? What do they avoid?
 4. Add constraints: What would they refuse to recommend?
 
-### R — Result
+### R: Result
 
 Define what "done" looks like. Describe the exact outcome you need, with success criteria specific enough that you could evaluate whether the output hits the mark.
 
@@ -126,7 +126,7 @@ Without a clear Result, the AI optimizes for "sounding helpful" rather than "bei
 3. Add success criteria: How will you know if it is good enough?
 4. Add scope boundaries: What should it explicitly NOT include?
 
-### A — Artifact
+### A: Artifact
 
 Define the exact output format. Tables, bullet points, JSON, slide outlines, prose paragraphs, email drafts. The format shapes how the AI structures its thinking.
 
@@ -152,7 +152,7 @@ The same information presented as a paragraph versus a table versus a slide outl
 3. Specify structural constraints: Number of sections, word count, inclusion/exclusion of bullet points
 4. Include a reference if possible: "Format it like a management consulting one-pager" or "Follow the structure of a startup accelerator demo day pitch"
 
-### F — Frame
+### F: Frame
 
 Set the boundaries: audience, tone, constraints, data inputs, and limitations. Frame tells the AI what world it is operating in.
 
@@ -173,7 +173,7 @@ Frame prevents the AI from defaulting to generic advice. A GTM strategy for a fu
 5. Data inputs: What information should the AI use? (paste data, link to context)
 6. Exclusions: What should the AI explicitly avoid?
 
-### T — Timeline
+### T: Timeline
 
 Define the iteration cycle. AI outputs improve dramatically with structured feedback. Timeline sets up the review-and-refine process rather than expecting perfection on the first pass.
 

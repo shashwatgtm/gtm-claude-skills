@@ -1,0 +1,72 @@
+"""Run from the repository root with python3 tests/check_release.py."""
+
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+PLUGIN = Path("plugins/gtm-skills")
+SKILLS = PLUGIN / "skills"
+MENTION = re.compile(r"(?:\.\./\.\./|plugins/gtm-skills/)?(?:[\w-]+/)*[\w-]+\.md\b")
+
+
+def tracked_lines():
+    names = subprocess.check_output(["git", "ls-files", "-z"], text=True)
+    for name in names.rstrip("\0").split("\0"):
+        path = Path(name)
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            yield path, number, line
+
+
+def resolve(path, token):
+    # Command 19 resolves nested references relative to the skill root.
+    skill = next((p for p in path.parents if p.parent == SKILLS), None)
+    if skill and token.startswith("references/"):
+        return skill / token
+    if skill and "/" not in token:
+        return PLUGIN / "references" / token
+    return path.parent / token
+
+
+class ReleaseChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = list(tracked_lines())
+        cls.docs = {
+            path.stem: path for path, _, _ in cls.lines
+            if path.parent == Path(".") and path.suffix == ".md"
+        }
+
+    def test_markdown_mentions(self):
+        missing = []
+        for path, number, line in self.lines:
+            for token in MENTION.findall(line):
+                if token == "SKILL.md":
+                    continue
+                if not resolve(path, token).is_file():
+                    missing.append(f"{path}:{number} {token}")
+        self.assertEqual(missing, [])
+
+    def test_readme_folders(self):
+        folders = [
+            token for path, _, line in self.lines
+            if path == self.docs["README"] and line.startswith("**Files:**")
+            for token in re.findall(r"`([^`]+)`", line)
+        ]
+        expected = {
+            "deal-review-and-close-plan", "discovery-and-buying-group",
+            "negotiation-and-champion", "sales-sequences",
+        }
+        self.assertCountEqual(folders, [f"{SKILLS}/{name}/" for name in expected])
+        for folder in folders:
+            self.assertTrue(Path(folder).is_dir(), folder)
+
+    def test_script_claims(self):
+        docs = {self.docs["CLAUDE"], self.docs["README"]}
+        claims = [f"{path}:{number}" for path, number, line in self.lines
+                  if path in docs and re.search(r"\bscripts?\b", line, re.I)]
+        self.assertEqual(claims, [])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

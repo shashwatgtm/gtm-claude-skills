@@ -18,14 +18,14 @@ Created by [Shashwat Ghosh](https://www.linkedin.com/in/shashwatghosh-ai-b2b-gtm
 
 EPIC, IMPACT and CRAFT are Shashwat Ghosh's original frameworks; they are not part of Claude's built-in skills.
 
-The community marketplaces have generic GTM skills, but [Anthropic explicitly recommends](https://support.claude.com/en/articles/12512176-what-are-skills) using skills only from trusted sources. The 3 strategy skills are built on original frameworks by a practitioner with verified results at companies that got acquired. They contain no executable code: strategic reasoning you can audit in 5 minutes. The 4 Deal Execution skills add small Python scripts for the parts that must be exact (see Security below).
+The community marketplaces have generic GTM skills, but [Anthropic explicitly recommends](https://support.claude.com/en/articles/12512176-what-are-skills) using skills only from trusted sources. The 3 strategy skills are built on original frameworks by a practitioner with verified results at companies that got acquired. They contain no executable code: strategic reasoning you can audit in 5 minutes. The 4 Deal Execution skills use step by step methods in each skill's `references/` folder for the parts that must be exact (see Security below).
 
 ---
 
 ## The 7 Skills
 
 ### 1. GTM motion picker (EPIC)
-**File:** `gtm-motion-picker/SKILL.md`
+**File:** `plugins/gtm-skills/skills/gtm-motion-picker/SKILL.md`
 
 Diagnose which B2B go-to-market motion should lead before choosing tactics or channels. Scores four motions (Ecosystem, Product-Led, Inbound/Outbound, Community) based on your stage, industry, geography, deal cycle, and NRR.
 
@@ -34,7 +34,7 @@ Diagnose which B2B go-to-market motion should lead before choosing tactics or ch
 **Includes:** Stage-based scoring defaults, 15+ adjustment rules, leaky bucket detection (NRR < 100%), AEO/GEO inbound disruption signals, industry overrides, geography adjustments.
 
 ### 2. Positioning and messaging (IMPACT)
-**File:** `positioning-and-messaging/SKILL.md`
+**File:** `plugins/gtm-skills/skills/positioning-and-messaging/SKILL.md`
 
 Build a defensible market position and messaging hierarchy. Covers two steps of the six-step IMPACT Framework: Anchor Market (what category do you own) and Craft Message (10-word core → 30-second elevator → 2-minute narrative).
 
@@ -43,7 +43,7 @@ Build a defensible market position and messaging hierarchy. Covers two steps of 
 **Includes:** Three positioning options (own existing category, create sub-category, create new category), decision framework, three-level messaging hierarchy template, and validation questions.
 
 ### 3. Prompt improver (CRAFT)
-**File:** `prompt-improver/SKILL.md`
+**File:** `plugins/gtm-skills/skills/prompt-improver/SKILL.md`
 
 Structure any AI prompt for consistently high-quality outputs using the CRAFT meta-framework: Character, Result, Artifact, Frame, Timeline. This is the "how to use AI effectively" skill that makes every other AI interaction more productive.
 
@@ -52,7 +52,7 @@ Structure any AI prompt for consistently high-quality outputs using the CRAFT me
 **Includes:** Five-element framework with strong/weak examples, three complete B2B use cases (GTM strategy, battle card, investor update), common mistakes CRAFT prevents.
 
 ### 4 to 7. Deal Execution
-**Files:** `deal-review-and-close-plan/`, `discovery-and-buying-group/`, `negotiation-and-champion/`, `sales-sequences/`
+**Files:** `plugins/gtm-skills/skills/deal-review-and-close-plan/`, `plugins/gtm-skills/skills/discovery-and-buying-group/`, `plugins/gtm-skills/skills/negotiation-and-champion/`, `plugins/gtm-skills/skills/sales-sequences/`
 
 **deal-review-and-close-plan** scores the health of one deal from your facts (champion, economic buyer, days in stage, competitors, blockers) by a fixed method, with every point shown and labelled, ranks the risks, checks the stage against its exit evidence, and gives dated next actions. It builds the mutual close plan with the buyer on a working day calendar and the 30, 60 and 90 day account plan.
 

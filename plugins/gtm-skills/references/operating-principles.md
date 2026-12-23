@@ -295,7 +295,7 @@ Never use:
 
 ---
 
-## Source attribution standard (inherited from anti-hallucination-base.md)
+## Source attribution standard (inherited from the anti-hallucination base rules)
 
 Every quantitative claim must follow one of three patterns:
 

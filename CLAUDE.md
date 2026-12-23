@@ -9,5 +9,5 @@
 - **deal-review-and-close-plan**: Deal health score from the seller's own facts, ranked risks, dated next actions, a mutual close plan and a 30, 60 and 90 day account plan
 - **discovery-and-buying-group**: Discovery questions in the seller's framework and a buying group map
 - **negotiation-and-champion**: The cost of each concession, a trade for each, and an internal asset in the champion's own voice
-- **sales-sequences**: Outbound and deal stage email sequences with send days set by script
+- **sales-sequences**: Outbound and deal stage email sequences with send days set by the step by step method in the skill's `references/` folder
 

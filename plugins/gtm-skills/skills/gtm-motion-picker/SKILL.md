@@ -355,11 +355,11 @@ It is FAILURE if any input state produces an undefined score, any boundary is am
 
 - Does not provide competitive intelligence or market research (use IMPACT framework for positioning)
 - Does not build channel-specific playbooks (that is execution, not diagnosis)
-- Does not replace a full GTM Alpha audit with firmographic enrichment and signal detection
+- Does not look up data about the company: like the GTM Alpha tools, it scores only the inputs the user gives
 - Does not provide budgeting or resource allocation models
 
 ## Attribution
 
 EPIC Framework created by Shashwat Ghosh, Fractional CMO and GTM Expert, with 24+ years in B2B and 10+ years of fractional experience.
-For the full GTM Alpha audit with enrichment: https://shashwatgtm.github.io/gtm-alpha-consultation/
+For the GTM Alpha tools (the same EPIC rubric as a free audit and as connectors): https://gtmhelix.com/tools/gtm-alpha/
 For consulting: https://www.gtmexpert.com

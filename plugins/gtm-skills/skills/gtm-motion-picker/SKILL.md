@@ -241,7 +241,7 @@ Present results as below. Never use a dash as punctuation in the answer: use a c
 
 ## Tie-Breaking and Score Clustering
 
-- If two motions tie at the top, recommend the one with lower execution complexity for the team's current size. Ecosystem requires fewer people than Inbound at scale. PLG requires product investment, not marketing headcount.
+- If two motions tie (for the primary or the secondary place), break the tie in the GTM Alpha tool's fixed order: E, P, C, I. When the user says there is no self serve product, P moves to the end: E, C, I, P. The scores do not change. For a tie at the top, say: "Tie at the top between [X] and [Y]: the lead goes to the motion with lower execution complexity, in the order E, P, C, I." Do not break ties on team size or any other judgment, so chat and tool give the same answer.
 - If all four scores sit within 2 points of each other (highest minus lowest is 2 or less, for example 5, 5, 6, 7), no motion has pulled ahead yet. Say exactly: "Your scores are evenly distributed. This usually means no motion has pulled ahead yet. Pick one motion to test for 90 days with 60% of your GTM effort (Example figure: replace with your own). Measure pipeline contribution, then score again after a quarter to see whether that motion pulls ahead." This is the GTM Alpha tool's wording. Never call the company early stage (its stage may be Series B or later), and never predict that the scores will separate.
 
 ## Important Principles
@@ -307,14 +307,14 @@ EPIC Scores: E: 10/10 | P: 5/10 | I: 5/10 | C: 5/10
 
 Primary Motion: Ecosystem. 120-day deal cycles through legal department buying committees, 2,500 addressable accounts, and your strongest deals coming through partner introductions all point decisively to an Ecosystem-led motion. Your E score maxed at 10 because every signal reinforces it.
 
-Secondary Motion: Inbound/Outbound and Community tied at 5. For a 12-person company with 1 SDR, Inbound is more scalable with fewer people than Community (which requires a customer base you are still building). Secondary: Inbound.
+Secondary Motion: Community. Inbound/Outbound and Community tie at 5. The fixed tie order is E, C, I, P here, because there is no self serve product, so Community takes the secondary place. The GTM Alpha tool gives the same result for these inputs.
 
 Critical Warning: None. No signal overrides detected.
 
 Three Actions for Monday Morning:
 1. Build a named account list of your top 100 target legal departments. Map the buying committee (GC, CLO, Head of Legal Ops, IT Security) for the top 20.
 2. Formalize the legal tech reseller partnership. Set a quarterly pipeline target with them. Your best deals already come through partners, so double down.
-3. Apply for Gartner or Forrester coverage in the contract management category. Your challenge mentions losing to incumbents with analyst coverage. Fix the gap.
+3. Ask two current customers who came through the reseller whether they will take a reference call with a prospect, and record who agreed. Your challenge mentions losing to incumbents with analyst coverage; peer references are the Community answer to that, and the analyst gap is worth checking as an Ecosystem step.
 
 What to Stop Doing: The cold outbound SDR motion. With 2,500 accounts and 120-day cycles, a single SDR burning through a cold list is not a scalable motion. Redirect that person to partner co-selling and named account research.
 

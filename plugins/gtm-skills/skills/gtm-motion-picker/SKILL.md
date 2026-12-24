@@ -4,7 +4,7 @@ description: >
   Helps a B2B founder, CMO or GTM leader decide which go-to-market motion should lead: product-led,
   sales-led (inbound or outbound), partner and ecosystem, or community. You give it your stage,
   industry, geography and how your buyers buy. You get the four motions scored and which should
-  lead, with the EPIC method (Ecosystem, Product-Led, Inbound/Outbound, Community). It does not
+  lead, with the EPIC method (Ecosystem and ABM, Product-Led Growth, Inbound and Outbound, Community-Led). It does not
   build channel playbooks or budget models. Use when someone asks which go-to-market motion should
   lead, whether to invest in PLG vs. sales-led vs. community, why their current GTM motion is not
   working, which motion to focus budget and channels around, or how to choose between inbound,
@@ -214,10 +214,12 @@ Boundary rule: All thresholds use inclusive comparison. ">" means "greater than"
 Present results as below. Never use a dash as punctuation in the answer: use a colon, a comma or a full stop.
 
 **EPIC Scores:**
-- E (Ecosystem): [score]/10
-- P (Product-Led): [score]/10
-- I (Inbound/Outbound): [score]/10
-- C (Community): [score]/10
+- E (Ecosystem and ABM): [score]/10
+- P (Product-Led Growth): [score]/10
+- I (Inbound and Outbound): [score]/10
+- C (Community-Led): [score]/10
+
+Use these four motion names everywhere in the answer. They are the names the GTM Alpha tools use.
 
 **Primary Motion:** [highest scoring]. [One sentence on why it leads.]
 
@@ -305,9 +307,9 @@ Step 10: Signal-based overrides:
 
 EPIC Scores: E: 10/10 | P: 5/10 | I: 5/10 | C: 5/10
 
-Primary Motion: Ecosystem. 120-day deal cycles through legal department buying committees, 2,500 addressable accounts, and your strongest deals coming through partner introductions all point decisively to an Ecosystem-led motion. Your E score maxed at 10 because every signal reinforces it.
+Primary Motion: Ecosystem and ABM. 120-day deal cycles through legal department buying committees, 2,500 addressable accounts, and your strongest deals coming through partner introductions all point decisively to an Ecosystem-led motion. Your E score maxed at 10 because every signal reinforces it.
 
-Secondary Motion: Community. Inbound/Outbound and Community tie at 5. The fixed tie order is E, C, I, P here, because there is no self serve product, so Community takes the secondary place. The GTM Alpha tool gives the same result for these inputs.
+Secondary Motion: Community-Led. Inbound and Outbound and Community-Led tie at 5. The fixed tie order is E, C, I, P here, because there is no self serve product, so Community-Led takes the secondary place. The GTM Alpha tool gives the same result for these inputs.
 
 Critical Warning: None. No signal overrides detected.
 

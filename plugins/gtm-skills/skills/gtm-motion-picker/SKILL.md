@@ -235,7 +235,7 @@ Present results as below. Never use a dash as punctuation in the answer: use a c
 
 ## Handling Incomplete Inputs
 
-- If the user does not know their NRR, ask: "Are you seeing more expansion from existing customers or more churn? Roughly, do existing customers renew and grow, or do you lose a few each quarter?" Use directional signals to estimate above or below 100%.
+- If the user does not know their NRR, ask once: "Do you know whether revenue from existing customers is growing, flat or shrinking over a year?" Use a band only when the user states it plainly, for example "NRR is below 100%", "revenue from existing customers is shrinking" (below 100%) or "flat" (100 to 120%), and label it. "Growing" alone does not say whether NRR is above 120%, so treat it as not given unless the user confirms "above 120%". Label it: "Assumption: NRR below 100%, from your answer." Do not estimate a band from indirect signals such as "we lose a few each quarter" or "some customers grow". If there is no plain answer, skip the NRR adjustment and mark the result preliminary, as the GTM Alpha tool does.
 - If the user cannot specify ACV, ask about their last 3 deals and average the contract values.
 - If any critical input is truly unavailable, note which scoring adjustments were skipped and flag the output as "preliminary: rerun when you have [missing data]."
 
@@ -343,7 +343,7 @@ It is FAILURE if any input state produces an undefined score, any boundary is am
 
 ## Anti-Hallucination Rules
 
-- NEVER fabricate NRR, ACV, or deal cycle numbers. If the user has not provided them, ask. Do not estimate.
+- NEVER fabricate NRR, ACV, or deal cycle numbers. If the user has not provided them, ask. Do not estimate. The only exception is a band the user states plainly (see Handling Incomplete Inputs), which is labelled as the user's own answer.
 - NEVER assign an EPIC score based on the company name or brand. Score only on the inputs provided.
 - NEVER recommend a specific channel or tactic (e.g., "run Google Ads") without first completing the motion scoring. The motion determines whether the channel is appropriate.
 - NEVER say "all four motions are equally important." One always leads. If scores cluster, say so explicitly and recommend a 90-day test.

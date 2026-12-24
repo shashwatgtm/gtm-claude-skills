@@ -76,12 +76,12 @@ When scoring signals conflict, resolve in this order:
 ## Trigger Phrases
 
 Typical phrases that signal this skill applies, when the request is about choosing or fixing the GTM motion:
-- "which GTM motion", "what go-to-market approach", "GTM strategy", "go-to-market plan"
+- "which GTM motion", "what go-to-market approach should lead", "which motion should our GTM strategy lead with"
 - "should I do PLG or sales-led", "inbound vs outbound", "ABM vs content"
-- "our funnel is broken", "pipeline is not converting", "wrong GTM"
-- "how to allocate GTM budget", "where to spend marketing budget"
-- "first marketing hire", "building GTM team", "scaling go-to-market"
-- "motion selection", "channel prioritization", "GTM audit"
+- "our funnel is broken", "pipeline is not converting", "wrong GTM motion"
+- "motion selection", "channel prioritization", "GTM motion audit"
+
+Not for: budget models or spend allocation, hiring plans or a first marketing hire, or a full go-to-market plan. Those are outside this skill (see What This Skill Does NOT Do). If the request is one of them, say so and offer to score the lead motion first.
 
 The single most expensive GTM mistake is 18 months of spend on the right tactic inside the wrong motion. This skill diagnoses which motion should lead before a single rupee or dollar is spent on execution.
 

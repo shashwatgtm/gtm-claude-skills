@@ -19,22 +19,22 @@ metadata:
 ---
 
 
-## Section 0 — Operating Principles (MANDATORY — read before any workflow step)
+## Section 0: Operating Principles (MANDATORY: read before any workflow step)
 
 This skill operates under TWO mandatory reference files that together define all operating rules. **Read both files first**, before executing any workflow step in this SKILL.md. The rules in both files take precedence over any conflicting instruction in this SKILL.md body. The user's explicit instruction still wins after a short warning, except for genuinely harmful output (see "Precedence" in `operating-principles.md`).
 
-1. **`../../references/operating-principles.md`** — the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
+1. **`../../references/operating-principles.md`**: the shared core: 7 universal rules (rigor, challenge-assumptions, no-harmful-output, fact-check with 4-tier source hierarchy, no-LLMisms, HILT discipline with Question Budget, zero-assumption flagging) that apply to every skill in this plugin and every plugin using this pattern. This copy is adapted for this plugin from the shared core co-authored by Optise and Helix GTM Consulting.
 
-2. **`../../references/plugin-specific-rules.md`** — the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
+2. **`../../references/plugin-specific-rules.md`**: the plugin-specific tail: additional operational rules tailored to the skills in THIS plugin. Read this file AFTER the shared core, not instead of it. If this plugin currently has no plugin-specific rules, the file will be a stub explaining the architecture.
 
 ### Critical reminders that apply to every invocation of this skill
 
-These are the highest-frequency rules from the two files above. Reading the full files is still mandatory — these reminders are a quick-reference, not a substitute.
+These are the highest-frequency rules from the two files above. Reading the full files is still mandatory. These reminders are a quick reference, not a substitute.
 
 - **Web search and web fetch ARE available** in Claude Code's default toolset. "I don't have web access" is never a valid excuse to skip verification of a specific factual claim.
 - **Language:** write in English by default. If the user explicitly asks for another language, write in that language and add a one-line note that these skills were written and tested in English, so a native speaker should review the text before it is used.
 - **4-tier source hierarchy applies to all factual claims.** Tier 1: official primary sources (press releases, Crunchbase, Wikipedia, SEC filings). Tier 2: reputable analyst firms (Gartner, Forrester, IDC, G2, Capterra, GigaOm, SoftwareReviews). Tier 3: reputable business and trade press (WSJ, FT, Reuters, Bloomberg, HBR, TechCrunch, named-VC content, named-founder blogs). Tier 4: NEVER cite (random blogs, anonymous posts, AI-generated comparison sites, Forbes Contributor, paid placements). If only Tier 4 sources are available, the claim is unverified and MUST be flagged.
-- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP — invoke Rule 3's no-harmful-output protection.
+- **Verify competitor relationships** via the 4-step search protocol in Rule 4 before building ANY competitor-targeted page or content. Run: `"[user] acquired [competitor]"`, `"[competitor] acquired by"`, `"[competitor] Crunchbase acquisition"`, `"[user] vs [competitor]"`. Any positive ownership hit is a HARD STOP: invoke Rule 3's no-harmful-output protection.
 - **Auto-verify URLs** via `web_fetch` before citing them as a source or telling the user to act on them. Only ask the user about URLs when fetch returns an ambiguous result (403, 429, 500, timeout, redirect loop). Do not ask the user about every URL; that is endless interrogation, not verification.
 - **Question Budget: maximum 3 HARD STOP questions per invocation, consolidated into ONE message.** Never run an endless Q&A sequence. If more than 3 HARD STOPs exist, pick the top 3 by priority (harm triggers → irreversible scope → reversible details) and defer the rest to `Assumption:` flags in the output.
 - **Flag every assumption** with an explicit `Assumption:` prefix in the output so users can correct anything the skill got wrong. Use the `[User to add: <description>]` placeholder convention for any field where the user must supply specific information.
@@ -89,7 +89,7 @@ The single most expensive GTM mistake is 18 months of spend on the right tactic 
 
 EPIC evaluates four go-to-market motions. Every B2B company runs some combination of these. The diagnostic determines which motion should LEAD based on your specific context.
 
-### E — Ecosystem & ABM
+### E: Ecosystem and ABM
 Account-based selling, buying committee mapping, partner channels, analyst relations, strategic alliances.
 
 **Leads when:**
@@ -99,7 +99,7 @@ Account-based selling, buying committee mapping, partner channels, analyst relat
 - Partners or channel relationships drive meaningful revenue
 - Buyers require integration with existing vendor ecosystems
 
-### P — Product-Led Growth
+### P: Product-Led Growth
 Free-to-paid conversion, PQL triggers, usage-activated sales, self-serve onboarding, viral loops.
 
 **Leads when:**
@@ -111,7 +111,7 @@ Free-to-paid conversion, PQL triggers, usage-activated sales, self-serve onboard
 
 **Industry override:** P should rarely lead for Logistics, Procurement, Manufacturing, Healthcare IT, or Government verticals. These are fundamentally relationship-driven markets where self-serve adoption is structurally unlikely.
 
-### I — Inbound/Outbound Demand Generation
+### I: Inbound and Outbound Demand Generation
 Content marketing, SEO, outbound sequences, paid campaigns, SDR/BDR teams, ICP-targeted campaigns.
 
 **Leads when:**
@@ -121,7 +121,7 @@ Content marketing, SEO, outbound sequences, paid campaigns, SDR/BDR teams, ICP-t
 - The buying decision is made by individuals, not committees
 - Content or thought leadership can create meaningful differentiation
 
-### C — Community-Led Advocacy
+### C: Community-Led Advocacy
 Reference programs, customer advisory boards, peer selling, G2/Capterra reviews, user communities, NPS-driven expansion.
 
 **Leads when:**
@@ -206,7 +206,7 @@ Boundary rule: All thresholds use inclusive comparison. ">" means "greater than"
 
 ### Output Format
 
-Present results as:
+Present results as below. Never use a dash as punctuation in the answer: use a colon, a comma or a full stop.
 
 **EPIC Scores:**
 - E (Ecosystem): [score]/10
@@ -214,9 +214,9 @@ Present results as:
 - I (Inbound/Outbound): [score]/10
 - C (Community): [score]/10
 
-**Primary Motion:** [highest scoring] — [one-sentence explanation of why this leads]
+**Primary Motion:** [highest scoring]. [One sentence on why it leads.]
 
-**Secondary Motion:** [second highest] — [one-sentence explanation of why this supports]
+**Secondary Motion:** [second highest]. [One sentence on why it supports.]
 
 **Critical Warning (if any):** [leaky bucket, AEO disruption, or hybrid detection]
 
@@ -232,7 +232,7 @@ Present results as:
 
 - If the user does not know their NRR, ask: "Are you seeing more expansion from existing customers or more churn? Roughly, do existing customers renew and grow, or do you lose a few each quarter?" Use directional signals to estimate above or below 100%.
 - If the user cannot specify ACV, ask about their last 3 deals and average the contract values.
-- If any critical input is truly unavailable, note which scoring adjustments were skipped and flag the output as "preliminary - rerun when you have [missing data]."
+- If any critical input is truly unavailable, note which scoring adjustments were skipped and flag the output as "preliminary: rerun when you have [missing data]."
 
 ## Tie-Breaking and Score Clustering
 
@@ -323,7 +323,7 @@ What to Stop Doing: The cold outbound SDR motion. With 2,500 accounts and 120-da
 
 I will not assign EPIC scores from a company name (see the Anti-Hallucination Rules below). What I can read from the company's own website (https://yellow.ai/agentic-ai-platform/, read on 3 October 2026): it describes a platform "powered by Agentic AI, built for scalable, context-aware enterprise service automation". That tells me the product category. It does not tell me the stage, deal size, deal cycle, retention or where the best customers come from, and those decide the scores.
 
-To run the diagnostic I need: stage, team size and who does GTM, current GTM activities, deal cycle, ACV, NRR (or a directional answer: more expansion or more churn), where the best customers come from, number of addressable accounts, geography and your main challenge. Send what you know; for anything unavailable I will flag the output "preliminary - rerun when you have [missing data]". No numbers about Yellow.ai appear in this example, and none would be assumed.
+To run the diagnostic I need: stage, team size and who does GTM, current GTM activities, deal cycle, ACV, NRR (or a directional answer: more expansion or more churn), where the best customers come from, number of addressable accounts, geography and your main challenge. Send what you know; for anything unavailable I will flag the output "preliminary: rerun when you have [missing data]". No numbers about Yellow.ai appear in this example, and none would be assumed.
 
 ## Quality Standard: 100% Rule Coverage
 

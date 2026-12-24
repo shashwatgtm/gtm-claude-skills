@@ -202,7 +202,7 @@ Boundary rule: All thresholds use inclusive comparison. ">" means "greater than"
 
 2. **AEO/GEO inbound disruption:** If the user mentions organic traffic dropping, AI search eating their content, or zero-click search, dampen I by 2 and increase C by 2. Add note: "Inbound SEO is structurally disrupted by AI search. The fix is not more content. It is becoming the source that LLMs cite: G2 reviews, community threads, analyst mentions, peer recommendations."
 
-3. **Hybrid SLG detection:** If P > 6 AND E > 6 AND the user mentions enterprise or upmarket, note: "Hybrid motion detected. PLG for land, Ecosystem for expand. Sequence matters: build self-serve conversion infrastructure first, then layer ABM on accounts with 10+ active free users."
+3. **Hybrid SLG detection:** If P > 6 AND E > 6 AND the user mentions enterprise or upmarket, note: "Hybrid motion detected. PLG for land, Ecosystem for expand. Sequence matters: build self-serve conversion infrastructure first, then layer ABM on accounts with 10+ active free users (Example figure: replace with your own)."
 
 ### Output Format
 
@@ -237,7 +237,7 @@ Present results as below. Never use a dash as punctuation in the answer: use a c
 ## Tie-Breaking and Score Clustering
 
 - If two motions tie at the top, recommend the one with lower execution complexity for the team's current size. Ecosystem requires fewer people than Inbound at scale. PLG requires product investment, not marketing headcount.
-- If all four scores cluster within 2 points of each other (e.g., 5-5-6-7), the company likely has no dominant motion yet. Recommend: "Your scores are evenly distributed. This usually means you are early stage and have not yet found the motion that compounds. Pick one motion to test for 90 days with 60% of your GTM effort. Measure pipeline contribution. The scores will separate after one quarter of focused execution."
+- If all four scores sit within 2 points of each other (highest minus lowest is 2 or less, for example 5, 5, 6, 7), no motion has pulled ahead yet. Say exactly: "Your scores are evenly distributed. This usually means no motion has pulled ahead yet. Pick one motion to test for 90 days with 60% of your GTM effort (Example figure: replace with your own). Measure pipeline contribution, then score again after a quarter to see whether that motion pulls ahead." This is the GTM Alpha tool's wording. Never call the company early stage (its stage may be Series B or later), and never predict that the scores will separate.
 
 ## Important Principles
 

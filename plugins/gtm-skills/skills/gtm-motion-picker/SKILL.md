@@ -145,7 +145,7 @@ Walk through these questions with the user. Collect all answers before scoring.
 6. **Average deal size:** What is your ACV or typical contract value?
 7. **NRR:** Is your net revenue retention above or below 100%?
 8. **Top of funnel source:** Where do your best customers come from today?
-9. **Geography:** Primary market (India, US, EU, APAC, Middle East)
+9. **Geography:** Primary market: India, Southeast Asia, Middle East and Africa, United Kingdom, United States and Canada, Western Europe, several of these, or a market outside them
 10. **Biggest GTM challenge right now:** In one sentence, what is not working?
 
 ### Scoring Logic
@@ -187,12 +187,17 @@ Boundary rule: All thresholds use inclusive comparison. ">" means "greater than"
 - If majority of deals come from partnerships: E +2
 - If no single source accounts for majority (mixed/unclear): do not apply deal source adjustments, but note in output: "No dominant acquisition channel detected. This usually means the company has not yet found its repeatable motion."
 
-**Geography adjustments:**
-- India B2B: E +1 (relationship-driven market), C +1 (peer trust high)
-- US/EU: I +1 (content and inbound infrastructure mature)
-- Middle East: E +2 (partnership and relationship-first culture)
-- APAC (excl. India): E +1 (relationship-driven, similar to India but less peer-trust signal)
-- Global or multi-geography: no geography adjustment; note that different motions may lead in different regions
+**Geography adjustments** (the same regions and rules as the GTM Alpha tools, so chat and tool give the same scores):
+- India: E +1, C +1
+- Middle East and Africa (the Gulf states, North Africa, Nigeria and Kenya; "Middle East", "GCC" or "Africa" is read as this region): E +2
+- Southeast Asia (Singapore, Indonesia, Malaysia and the Philippines; "APAC" or "Asia" is read as Southeast Asia): E +1
+- United Kingdom: I +1
+- United States and Canada (one region; "US" and "North America" are read as this region): I +1. Any country note for it is US only: never present a US rule as a Canadian one.
+- Western Europe (Austria, Belgium, France, Germany, Luxembourg, the Netherlands, Switzerland, Spain, Italy, Portugal, Greece, Finland, Sweden, Norway; "Europe" or "EU" is read as Western Europe, never as the whole EU): I +1
+- The United States and Canada, the United Kingdom and Western Europe named together: one I +1, not one per region
+- Two or more of the other regions (for example India and Southeast Asia): no geography adjustment; note that different motions may lead in different regions
+- A market outside these regions (for example Mexico, Latin America, Australia, Japan, China, Eastern Europe, South Africa, Ireland, Thailand or Vietnam): no geography adjustment, and say: "The market you named is outside the regions Helix serves (India, Southeast Asia, Middle East and Africa (North Africa, Nigeria, Kenya), United Kingdom, United States and Canada, and Western Europe): no geography adjustment applied." A named market is not a missing input.
+- No geography given: skip the adjustment and mark the result preliminary
 
 **Stacking rule:** All adjustments are additive. Apply stage defaults first, then all applicable adjustments in order (ACV, deal cycle, NRR, TAM, self-serve, deal source, geography). After all adjustments, apply score bounds (min 1, max 10). Then check signal-based overrides. Stacking is intentional: a company with ACV >$50K AND deal cycle >90 days AND TAM <500 will legitimately see E increase by +6 from adjustments alone, which correctly identifies a strong Ecosystem signal.
 
@@ -259,7 +264,7 @@ Present results as below. Never use a dash as punctuation in the answer: use a c
 - NRR: 108%
 - Best customers come from: Partner introductions through a legal tech reseller
 - TAM: ~2,500 legal departments at mid-market companies
-- Geography: India, selling to India and US
+- Geography: India (the primary market; a few deals come from the US, but India is where most buyers are)
 - Challenge: "Sales cycle is too long, losing deals to incumbents who have analyst coverage"
 
 **Calculation chain:**
@@ -284,7 +289,7 @@ Running totals: E=7, P=5, I=5, C=4
 Step 7: Deal source (partner introductions = partnerships majority): E+2
 Running totals: E=9, P=5, I=5, C=4
 
-Step 8: Geography (India B2B): E+1, C+1
+Step 8: Geography (India, the primary market): E+1, C+1. (Had the user named India and the United States as equal markets, that is two regions: no geography adjustment, and E would end at 9 and C at 4.)
 Running totals: E=10, P=5, I=5, C=5
 
 Step 9: Score bounds check: E=10 (at max, acceptable). All others within 1-10. Pass.
